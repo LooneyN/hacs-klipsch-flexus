@@ -39,7 +39,7 @@ class FlexusVolume(FlexusEntity, NumberEntity):
 
     @property
     def native_value(self) -> float | None:
-        value = self.value(P_VOLUME)
+        value = self._node(P_VOLUME)
         return value if isinstance(value, int) else None
 
     async def async_set_native_value(self, value: float) -> None:
@@ -74,7 +74,7 @@ class FlexusLevel(FlexusEntity, NumberEntity):
 
     @property
     def native_value(self) -> float | None:
-        value = self.value(self._path)
+        value = self._node(self._path)
         return value if isinstance(value, int) else None
 
     async def async_set_native_value(self, value: float) -> None:

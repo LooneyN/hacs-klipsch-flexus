@@ -53,7 +53,7 @@ class FlexusEnumSelect(FlexusEntity, SelectEntity):
 
     @property
     def options(self) -> list[str]:
-        current = self.value(self._path)
+        current = self._node(self._path)
         if isinstance(current, str) and current not in self._map:
             # Unknown value reported by the bar: show it instead of hiding it
             self._map[current] = current
@@ -61,7 +61,7 @@ class FlexusEnumSelect(FlexusEntity, SelectEntity):
 
     @property
     def current_option(self) -> str | None:
-        current = self.value(self._path)
+        current = self._node(self._path)
         return self._map.get(current, current) if current is not None else None
 
     async def async_select_option(self, option: str) -> None:
@@ -84,7 +84,7 @@ class FlexusDiracSelect(FlexusEntity, SelectEntity):
 
     @property
     def current_option(self) -> str | None:
-        current = self.value(P_DIRAC)
+        current = self._node(P_DIRAC)
         return self.coordinator.dirac_filters.get(current) if isinstance(current, int) else None
 
     async def async_select_option(self, option: str) -> None:

@@ -29,7 +29,7 @@ class FlexusEntity(CoordinatorEntity[FlexusCoordinator]):
             configuration_url=f"http://{coordinator.api.host}/",
         )
 
-    def value(self, path: str) -> Any:
+    def _node(self, path: str) -> Any:
         return (self.coordinator.data or {}).get(path)
 
     async def write(self, path: str, typed_value: dict[str, Any]) -> None:

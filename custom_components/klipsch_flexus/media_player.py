@@ -71,19 +71,19 @@ class FlexusMediaPlayer(FlexusEntity, MediaPlayerEntity):
 
     @property
     def _power_target(self) -> str | None:
-        power = self.value(P_POWER)
+        power = self._node(P_POWER)
         if isinstance(power, dict):
             return power.get("target")
         return None
 
     @property
     def _player(self) -> dict[str, Any]:
-        data = self.value(P_PLAYER_DATA)
+        data = self._node(P_PLAYER_DATA)
         return data if isinstance(data, dict) else {}
 
     @property
     def _is_streaming(self) -> bool:
-        return self.value(P_INPUT) in STREAMING_INPUTS
+        return self._node(P_INPUT) in STREAMING_INPUTS
 
     @property
     def state(self) -> MediaPlayerState | None:
@@ -103,12 +103,12 @@ class FlexusMediaPlayer(FlexusEntity, MediaPlayerEntity):
 
     @property
     def volume_level(self) -> float | None:
-        volume = self.value(P_VOLUME)
+        volume = self._node(P_VOLUME)
         return volume / VOLUME_MAX if isinstance(volume, int) else None
 
     @property
     def is_volume_muted(self) -> bool | None:
-        mute = self.value(P_MUTE)
+        mute = self._node(P_MUTE)
         return mute if isinstance(mute, bool) else None
 
     @property
@@ -117,7 +117,7 @@ class FlexusMediaPlayer(FlexusEntity, MediaPlayerEntity):
 
     @property
     def source(self) -> str | None:
-        current = self.value(P_INPUT)
+        current = self._node(P_INPUT)
         return self.coordinator.inputs.get(current, current)
 
     @property
@@ -126,7 +126,7 @@ class FlexusMediaPlayer(FlexusEntity, MediaPlayerEntity):
 
     @property
     def sound_mode(self) -> str | None:
-        mode = self.value(P_SOUND_MODE)
+        mode = self._node(P_SOUND_MODE)
         return SOUND_MODES.get(mode, mode)
 
     # ---- metadata (only while a streaming source is active) ----
@@ -168,7 +168,7 @@ class FlexusMediaPlayer(FlexusEntity, MediaPlayerEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        attrs: dict[str, Any] = {"input_id": self.value(P_INPUT)}
+        attrs: dict[str, Any] = {"input_id": self._node(P_INPUT)}
         source = self._meta().get("playbackSource")
         if source:
             attrs["playback_source"] = source
@@ -195,11 +195,11 @@ class FlexusMediaPlayer(FlexusEntity, MediaPlayerEntity):
         await self.write(P_VOLUME, {"type": "i32_", "i32_": level})
 
     async def async_volume_up(self) -> None:
-        current = self.value(P_VOLUME) or 0
+        current = self._node(P_VOLUME) or 0
         await self.write(P_VOLUME, {"type": "i32_", "i32_": min(VOLUME_MAX, current + 1)})
 
     async def async_volume_down(self) -> None:
-        current = self.value(P_VOLUME) or 0
+        current = self._node(P_VOLUME) or 0
         await self.write(P_VOLUME, {"type": "i32_", "i32_": max(0, current - 1)})
 
     async def async_mute_volume(self, mute: bool) -> None:
