@@ -1,5 +1,8 @@
 # Klipsch Flexus (Home Assistant)
 
+> [!NOTE]
+> **Disclaimer:** This integration was created 100% with Claude (Anthropic's AI assistant), including the API exploration and all code. It is an unofficial community project, not affiliated with or endorsed by Klipsch. Use at your own risk.
+
 Local control of Klipsch Flexus soundbars (tested: Flexus Core 300) via the soundbar's HTTP API.
 
 - Media player: power, volume, mute, source, sound mode (Movie/Music), now playing with cover, play/pause/next/previous
