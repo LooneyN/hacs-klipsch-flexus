@@ -1,0 +1,15 @@
+{
+  "domain": "klipsch_flexus",
+  "name": "Klipsch Flexus",
+  "codeowners": [
+    "@LooneyN"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/LooneyN/hacs-klipsch-flexus",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/LooneyN/hacs-klipsch-flexus/issues"
+}

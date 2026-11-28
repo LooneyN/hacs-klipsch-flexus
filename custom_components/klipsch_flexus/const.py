@@ -1,0 +1,43 @@
+"""Constants for the Klipsch Flexus integration."""
+
+DOMAIN = "klipsch_flexus"
+SCAN_INTERVAL_SECONDS = 5
+
+# API nodes (StreamUnlimited-style API on the soundbar)
+P_POWER = "powermanager:target"
+P_POWER_REQUEST = "powermanager:targetRequest"
+P_VOLUME = "player:volume"
+P_MUTE = "settings:/mediaPlayer/mute"
+P_INPUT = "cinema:/external/physicalAudioInput"
+P_INPUTS = "cinema:/external/physicalAudioInput/inputs"
+P_SOUND_MODE = "settings:/cinema/postProcessorMode"
+P_DIALOG = "settings:/cinema/dialogMode"
+P_NIGHT = "cinema:/nightMode"
+P_LED = "settings:/cinema/ledMode"
+P_DIRAC = "dirac:/activeFilter"
+P_DIRAC_FILTERS = "dirac:filters"
+P_PLAYER_DATA = "player:player/data"
+P_PLAYER_CONTROL = "player:player/control"
+P_DEVICE_NAME = "settings:/deviceName"
+
+VOLUME_MAX = 50
+
+# Channel level nodes: key -> (path, name, min, max)
+LEVELS: dict[str, tuple[str, str, int, int]] = {
+    "front_height": ("settings:/cinema/dsp/frontHeightVolume", "Front height level", -6, 6),
+    "back_height": ("settings:/cinema/dsp/backHeightVolume", "Rear height level", -6, 6),
+    "side_left": ("settings:/cinema/dsp/sideLeftVolume", "Side left level", -6, 6),
+    "side_right": ("settings:/cinema/dsp/sideRightVolume", "Side right level", -6, 6),
+    "back_left": ("settings:/cinema/dsp/backLeftVolume", "Rear left level", -6, 6),
+    "back_right": ("settings:/cinema/dsp/backRightVolume", "Rear right level", -6, 6),
+    "wired_sub": ("settings:/cinema/dsp/wiredSubwooferVolume", "Wired subwoofer level", -12, 6),
+    "wireless_sub": ("settings:/cinema/dsp/wirelessSubwoofersVolume", "Wireless subwoofer level", -12, 6),
+}
+
+SOUND_MODES = {"movie": "Movie", "music": "Music"}
+DIALOG_MODES = {"off": "Off", "dialog_1": "Low", "dialog_2": "Medium", "dialog_3": "High"}
+NIGHT_MODES = {"off": "Off", "nightMode_1": "On"}
+LED_MODES = {"dim": "Dim", "normal": "Normal"}
+
+# Inputs not offered as a selectable source
+HIDDEN_INPUTS = {"dirac"}

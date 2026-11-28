@@ -1,0 +1,10 @@
+# Klipsch Flexus (Home Assistant)
+
+Local control of Klipsch Flexus soundbars (tested: Flexus Core 300) via the soundbar's HTTP API.
+
+- Media player: power, volume, mute, source, sound mode (Movie/Music), now playing with cover, play/pause/next/previous
+- Selects: dialog mode, night mode, LED brightness, Dirac profile
+- Numbers: channel levels (height, side, rear, subwoofer)
+
+Install: copy `custom_components/klipsch_flexus` into your HA `config/custom_components/`, restart, then
+Settings → Devices & services → Add integration → "Klipsch Flexus" and enter the soundbar's IP.
