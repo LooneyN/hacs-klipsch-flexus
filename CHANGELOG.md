@@ -4,6 +4,7 @@
 
 ### Changed
 - Release notes are now taken from this changelog instead of a plain commit list.
+- README: installation via the Home Assistant Marketplace, setup notes and known limitations.
 
 ## 0.3.1
 

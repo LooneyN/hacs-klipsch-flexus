@@ -10,5 +10,30 @@ Local control of Klipsch Flexus soundbars (tested: Flexus Core 300) via the soun
 - Number "Volume" on the soundbar's own 0–50 scale (same value as the Klipsch app)
 - Numbers: channel levels (height, side, rear, subwoofer)
 
-Install: copy `custom_components/klipsch_flexus` into your HA `config/custom_components/`, restart, then
-Settings → Devices & services → Add integration → "Klipsch Flexus" and enter the soundbar's IP.
+## Installation
+
+### Via the Marketplace (recommended)
+
+1. In Home Assistant, open the **Marketplace** and add this repository as a custom repository:
+   `https://github.com/LooneyN/hacs-klipsch-flexus` (type: **Integration**)
+2. Search for **Klipsch Flexus**, download it and restart Home Assistant.
+3. Updates are offered in the Marketplace from then on.
+
+### Manual
+
+Copy `custom_components/klipsch_flexus` into your Home Assistant `config/custom_components/` folder and restart Home Assistant.
+
+## Setup
+
+**Settings → Devices & services → Add integration → "Klipsch Flexus"** and enter the soundbar's IP address.
+Give the soundbar a fixed IP address in your router, otherwise Home Assistant loses it when the address changes.
+
+## Known limitations
+
+- Tested on a Flexus Core 300 only. Core 100/200 may work but are untested.
+- Some firmware versions reject write commands sent as GET (HTTP 405). The integration then retries as POST; this fallback is untested on real hardware so far.
+- Night mode, power off and playback controls (play/pause/next/previous) are not fully tested yet.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
