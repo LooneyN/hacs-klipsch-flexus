@@ -18,9 +18,11 @@ async def async_setup_entry(
 ) -> None:
     coordinator: FlexusCoordinator = hass.data[DOMAIN][entry.entry_id]
     entities: list[NumberEntity] = [FlexusVolume(coordinator, entry.entry_id)]
-    entities.extend(
-        FlexusLevel(coordinator, entry.entry_id, key, *spec) for key, spec in LEVELS.items()
-    )
+    for key, (minimum, maximum) in coordinator.levels.items():
+        path, name, _min, _max = LEVELS[key]
+        entities.append(
+            FlexusLevel(coordinator, entry.entry_id, key, path, name, minimum, maximum)
+        )
     async_add_entities(entities)
 
 

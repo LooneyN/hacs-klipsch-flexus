@@ -64,6 +64,8 @@ class FlexusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.inputs: dict[str, str] = {}
         # int id -> label
         self.dirac_filters: dict[int, str] = {}
+        # level key -> (min, max) for nodes this soundbar can actually change
+        self.levels: dict[str, tuple[int, int]] = {}
 
     async def async_load_lists(self) -> None:
         """Read the input list and Dirac filter list (static, read once)."""
@@ -82,6 +84,23 @@ class FlexusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     self.dirac_filters[value] = "Off" if title.lower() == "off" else title
         except FlexusError as err:
             _LOGGER.warning("Could not read Dirac filters: %s", err)
+        await self.async_load_levels()
+
+    async def async_load_levels(self) -> None:
+        """Find out which channel levels exist and are writable on this soundbar."""
+        for key, (path, _name, default_min, default_max) in LEVELS.items():
+            try:
+                node = await self.api.node(path)
+            except FlexusError:
+                continue
+            if not node or node.get("modifiable") is False or node.get("disabled") is True:
+                _LOGGER.debug("Skipping %s (not available on this soundbar)", path)
+                continue
+            edit = node.get("edit") or {}
+            self.levels[key] = (
+                int(edit.get("min", default_min)),
+                int(edit.get("max", default_max)),
+            )
 
     async def _async_update_data(self) -> dict[str, Any]:
         results = await asyncio.gather(

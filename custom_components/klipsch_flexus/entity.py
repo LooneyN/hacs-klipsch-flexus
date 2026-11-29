@@ -36,5 +36,11 @@ class FlexusEntity(CoordinatorEntity[FlexusCoordinator]):
         try:
             await self.coordinator.api.set_value(path, typed_value)
         except FlexusError as err:
+            if err.status in (403, 405):
+                raise HomeAssistantError(
+                    f"Klipsch Flexus: the soundbar does not allow changing {path} "
+                    f"(HTTP {err.status}). The setting may not apply to your setup, "
+                    "e.g. no wireless subwoofer connected."
+                ) from err
             raise HomeAssistantError(f"Klipsch Flexus: {err}") from err
         self.coordinator.set_local(path, typed_value[typed_value["type"]])
