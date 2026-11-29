@@ -5,12 +5,12 @@
 
 Local control of Klipsch Flexus soundbars (tested: Flexus Core 300) via the soundbar's HTTP API.
 
-- Media player: power, volume, mute, source, sound mode (Movie/Music), now playing with cover, play/pause/next/previous
+- Media player: power, volume, mute, source, sound mode (Movie/Music), now playing with cover, playback buttons as far as the soundbar allows them for the current source
 - Selects: dialog mode, night mode, LED brightness, Dirac profile
 - Number "Volume" on the soundbar's own 0–50 scale (same value as the Klipsch app)
 - Numbers: channel levels (front height, surround, plus rear and subwoofer for add-on speakers), lip sync delay
 - Switches: auto power, auto standby, auto update, function sounds, auto lip sync
-- Options: choose which add-on speakers are connected
+- Options (**Configure**): choose which add-on speakers are connected (wireless surround speakers, wired subwoofer, wireless subwoofer)
 
 ## Installation
 
@@ -34,7 +34,8 @@ Give the soundbar a fixed IP address in your router, otherwise Home Assistant lo
 
 - Tested on a Flexus Core 300 only. Core 100/200 may work but are untested.
 - Some firmware versions reject write commands sent as GET (HTTP 405). The integration then retries as POST; this fallback is untested on real hardware so far.
-- Night mode, power off and playback controls (play/pause/next/previous) are not fully tested yet.
+- With Spotify Connect, the soundbar only allows pausing. Resume, next and previous have to come from Spotify itself (app or Spotify integration).
+- Night mode and power off are not fully tested yet.
 
 ## Changelog
 
