@@ -66,6 +66,7 @@ class FlexusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.dirac_filters: dict[int, str] = {}
         # level key -> (min, max) for nodes this soundbar can actually change
         self.levels: dict[str, tuple[int, int]] = {}
+        self._polls = 0
 
     async def async_load_lists(self) -> None:
         """Read the input list and Dirac filter list (static, read once)."""
@@ -76,15 +77,24 @@ class FlexusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     self.inputs[value] = row.get("title", value)
         except FlexusError as err:
             _LOGGER.warning("Could not read input list: %s", err)
+        await self.async_load_dirac_filters()
+        await self.async_load_levels()
+
+    async def async_load_dirac_filters(self) -> None:
+        """(Re)read the Dirac filter list; profiles can be added at any time."""
         try:
-            for row in await self.api.rows(P_DIRAC_FILTERS):
-                value = unwrap(row.get("value"))
-                if isinstance(value, int):
-                    title = str(row.get("title", value)).removeprefix("Filter: ")
-                    self.dirac_filters[value] = "Off" if title.lower() == "off" else title
+            rows = await self.api.rows(P_DIRAC_FILTERS)
         except FlexusError as err:
             _LOGGER.warning("Could not read Dirac filters: %s", err)
-        await self.async_load_levels()
+            return
+        filters: dict[int, str] = {}
+        for row in rows:
+            value = unwrap(row.get("value"))
+            if isinstance(value, int):
+                title = str(row.get("title", value)).removeprefix("Filter: ")
+                filters[value] = "Off" if title.lower() == "off" else title
+        if filters:
+            self.dirac_filters = filters
 
     async def async_load_levels(self) -> None:
         """Find out which channel levels exist and are writable on this soundbar."""
@@ -116,6 +126,14 @@ class FlexusCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 data[path] = result
         if errors == len(POLLED_PATHS):
             raise UpdateFailed(f"Soundbar at {self.api.host} not reachable")
+        # Re-read the Dirac list every minute, and right away when the active
+        # filter is one we don't know yet (new profile created in the app).
+        self._polls += 1
+        active = data.get(P_DIRAC)
+        if self._polls % 12 == 0 or (
+            isinstance(active, int) and active not in self.dirac_filters
+        ):
+            await self.async_load_dirac_filters()
         return data
 
     def set_local(self, path: str, value: Any) -> None:
