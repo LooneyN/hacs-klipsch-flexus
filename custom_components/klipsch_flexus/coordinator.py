@@ -16,6 +16,8 @@ from .const import (
     DOMAIN,
     HIDDEN_INPUTS,
     LEVELS,
+    P_MANUAL_LIP_SYNC,
+    SWITCHES,
     P_DIALOG,
     P_DIRAC,
     P_DIRAC_FILTERS,
@@ -45,6 +47,8 @@ POLLED_PATHS = [
     P_DIRAC,
     P_PLAYER_DATA,
     *(path for path, *_ in LEVELS.values()),
+    *(path for path, *_ in SWITCHES.values()),
+    P_MANUAL_LIP_SYNC,
 ]
 
 

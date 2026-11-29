@@ -26,8 +26,8 @@ VOLUME_MAX = 50
 LEVELS: dict[str, tuple[str, str, int, int]] = {
     "front_height": ("settings:/cinema/dsp/frontHeightVolume", "Front height level", -6, 6),
     "back_height": ("settings:/cinema/dsp/backHeightVolume", "Rear height level", -6, 6),
-    "side_left": ("settings:/cinema/dsp/sideLeftVolume", "Side left level", -6, 6),
-    "side_right": ("settings:/cinema/dsp/sideRightVolume", "Side right level", -6, 6),
+    "side_left": ("settings:/cinema/dsp/sideLeftVolume", "Surround left level", -6, 6),
+    "side_right": ("settings:/cinema/dsp/sideRightVolume", "Surround right level", -6, 6),
     "back_left": ("settings:/cinema/dsp/backLeftVolume", "Rear left level", -6, 6),
     "back_right": ("settings:/cinema/dsp/backRightVolume", "Rear right level", -6, 6),
     "wired_sub": ("settings:/cinema/dsp/wiredSubwooferVolume", "Wired subwoofer level", -12, 6),
@@ -45,6 +45,16 @@ SPEAKER_GROUPS: dict[str, tuple[str, list[str]]] = {
 }
 # Levels of the soundbar itself, always offered when the soundbar reports them
 BUILTIN_LEVELS = {"front_height", "side_left", "side_right"}
+
+# Switches matching the Klipsch app's settings: key -> (path, name, icon)
+SWITCHES: dict[str, tuple[str, str, str]] = {
+    "auto_power": ("settings:/system/autoOn", "Auto power", "mdi:power-settings"),
+    "auto_standby": ("settings:/system/autoStandby", "Auto standby", "mdi:power-sleep"),
+    "auto_update": ("settings:/cinema/otaUpdateEnabled", "Auto update", "mdi:update"),
+    "function_sounds": ("settings:/cinema/audioEffectsEnabled", "Function sounds", "mdi:music-note"),
+    "auto_lip_sync": ("settings:/cinema/dsp/autoLipSyncDelayEnabled", "Auto lip sync", "mdi:sync"),
+}
+P_MANUAL_LIP_SYNC = "settings:/cinema/dsp/manualLipSyncDelay"
 
 SOUND_MODES = {"movie": "Movie", "music": "Music"}
 DIALOG_MODES = {"off": "Off", "dialog_1": "Low", "dialog_2": "Medium", "dialog_3": "High"}

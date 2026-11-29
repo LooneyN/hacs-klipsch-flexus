@@ -8,7 +8,9 @@ Local control of Klipsch Flexus soundbars (tested: Flexus Core 300) via the soun
 - Media player: power, volume, mute, source, sound mode (Movie/Music), now playing with cover, play/pause/next/previous
 - Selects: dialog mode, night mode, LED brightness, Dirac profile
 - Number "Volume" on the soundbar's own 0–50 scale (same value as the Klipsch app)
-- Numbers: channel levels (height, side, rear, subwoofer)
+- Numbers: channel levels (front height, surround, plus rear and subwoofer for add-on speakers), lip sync delay
+- Switches: auto power, auto standby, auto update, function sounds, auto lip sync
+- Options: choose which add-on speakers are connected
 
 ## Installation
 
