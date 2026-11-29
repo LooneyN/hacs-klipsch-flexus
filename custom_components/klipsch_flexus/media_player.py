@@ -48,7 +48,7 @@ class FlexusMediaPlayer(FlexusEntity, MediaPlayerEntity):
 
     _attr_name = None
     _attr_device_class = MediaPlayerDeviceClass.SPEAKER
-    _attr_supported_features = (
+    _BASE_FEATURES = (
         MediaPlayerEntityFeature.TURN_ON
         | MediaPlayerEntityFeature.TURN_OFF
         | MediaPlayerEntityFeature.VOLUME_SET
@@ -56,16 +56,33 @@ class FlexusMediaPlayer(FlexusEntity, MediaPlayerEntity):
         | MediaPlayerEntityFeature.VOLUME_MUTE
         | MediaPlayerEntityFeature.SELECT_SOURCE
         | MediaPlayerEntityFeature.SELECT_SOUND_MODE
-        | MediaPlayerEntityFeature.PLAY
-        | MediaPlayerEntityFeature.PAUSE
-        | MediaPlayerEntityFeature.STOP
-        | MediaPlayerEntityFeature.NEXT_TRACK
-        | MediaPlayerEntityFeature.PREVIOUS_TRACK
     )
     _attr_volume_step = 1 / VOLUME_MAX
 
     def __init__(self, coordinator: FlexusCoordinator, entry_id: str) -> None:
         super().__init__(coordinator, entry_id, "media_player")
+
+    # ---- features ----
+
+    @property
+    def supported_features(self) -> MediaPlayerEntityFeature:
+        """Offer playback buttons only when the soundbar reports them as allowed.
+
+        With Spotify Connect the bar allows pause but not play/next/previous;
+        resuming has to come from Spotify itself.
+        """
+        features = self._BASE_FEATURES
+        controls = self._player.get("controls")
+        if self._is_streaming and isinstance(controls, dict):
+            if controls.get("pause"):
+                features |= MediaPlayerEntityFeature.PAUSE
+            if controls.get("play"):
+                features |= MediaPlayerEntityFeature.PLAY
+            if controls.get("next_"):
+                features |= MediaPlayerEntityFeature.NEXT_TRACK
+            if controls.get("previous"):
+                features |= MediaPlayerEntityFeature.PREVIOUS_TRACK
+        return features
 
     # ---- state ----
 
@@ -230,11 +247,8 @@ class FlexusMediaPlayer(FlexusEntity, MediaPlayerEntity):
     async def async_media_pause(self) -> None:
         await self._activate(P_PLAYER_CONTROL, {"control": "pause"})
 
-    async def async_media_stop(self) -> None:
-        await self._activate(P_PLAYER_CONTROL, {"control": "stop"})
-
     async def async_media_next_track(self) -> None:
-        await self._activate(P_PLAYER_CONTROL, {"control": "next"})
+        await self._activate(P_PLAYER_CONTROL, {"control": "next_"})
 
     async def async_media_previous_track(self) -> None:
         await self._activate(P_PLAYER_CONTROL, {"control": "previous"})

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.3
+
+### Fixed
+- Play, next and previous caused errors with Spotify Connect. Playback buttons are now only offered when the soundbar reports them as allowed (with Spotify Connect: pause only; resume from the Spotify app).
+- "Next track" now sends the command name the soundbar actually uses (`next_`).
+
+### Removed
+- Stop button (not supported by the soundbar).
+
 ## 0.3.2
 
 ### Changed
