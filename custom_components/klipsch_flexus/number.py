@@ -6,9 +6,10 @@ from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN, LEVELS, P_VOLUME, VOLUME_MAX
+from .const import BUILTIN_LEVELS, CONF_SPEAKERS, DOMAIN, LEVELS, P_VOLUME, SPEAKER_GROUPS, VOLUME_MAX
 from .coordinator import FlexusCoordinator
 from .entity import FlexusEntity
 
@@ -18,7 +19,25 @@ async def async_setup_entry(
 ) -> None:
     coordinator: FlexusCoordinator = hass.data[DOMAIN][entry.entry_id]
     entities: list[NumberEntity] = [FlexusVolume(coordinator, entry.entry_id)]
+
+    # Without saved options every group stays enabled (behaviour before 0.3.3).
+    groups = entry.options.get(CONF_SPEAKERS, list(SPEAKER_GROUPS))
+    enabled = set(BUILTIN_LEVELS) | {
+        level for group in groups for level in SPEAKER_GROUPS.get(group, ("", []))[1]
+    }
+
+    # Remove sliders of speakers the user said aren't there.
+    registry = er.async_get(hass)
+    for key in LEVELS:
+        if key in enabled:
+            continue
+        entity_id = registry.async_get_entity_id("number", DOMAIN, f"{entry.entry_id}_{key}")
+        if entity_id:
+            registry.async_remove(entity_id)
+
     for key, (minimum, maximum) in coordinator.levels.items():
+        if key not in enabled:
+            continue
         path, name, _min, _max = LEVELS[key]
         entities.append(
             FlexusLevel(coordinator, entry.entry_id, key, path, name, minimum, maximum)

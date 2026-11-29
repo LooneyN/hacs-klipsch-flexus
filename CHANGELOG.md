@@ -2,6 +2,9 @@
 
 ## 0.3.3
 
+### Added
+- Options (**Configure**) to choose which add-on speakers are connected: wireless surround speakers, wired subwoofer, wireless subwoofer. Level sliders for add-ons you don't have are removed. The soundbar reports all levels as adjustable even without the speakers, so this can't be detected automatically. Levels of the soundbar's own drivers (front height, side) are always shown. Existing setups keep all sliders until you change the options.
+
 ### Fixed
 - Play, next and previous caused errors with Spotify Connect. Playback buttons are now only offered when the soundbar reports them as allowed (with Spotify Connect: pause only; resume from the Spotify app).
 - "Next track" now sends the command name the soundbar actually uses (`next_`).

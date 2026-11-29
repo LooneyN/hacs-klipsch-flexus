@@ -34,6 +34,18 @@ LEVELS: dict[str, tuple[str, str, int, int]] = {
     "wireless_sub": ("settings:/cinema/dsp/wirelessSubwoofersVolume", "Wireless subwoofer level", -12, 6),
 }
 
+# Add-on speakers the user can switch off in the options. The soundbar reports
+# their levels as adjustable even when they aren't connected. Levels of the
+# soundbar's own drivers (front height, side) are not part of this.
+CONF_SPEAKERS = "speakers"
+SPEAKER_GROUPS: dict[str, tuple[str, list[str]]] = {
+    "rear": ("Wireless surround speakers (rear left/right, rear height)", ["back_left", "back_right", "back_height"]),
+    "wired_sub": ("Wired subwoofer", ["wired_sub"]),
+    "wireless_sub": ("Wireless subwoofer", ["wireless_sub"]),
+}
+# Levels of the soundbar itself, always offered when the soundbar reports them
+BUILTIN_LEVELS = {"front_height", "side_left", "side_right"}
+
 SOUND_MODES = {"movie": "Movie", "music": "Music"}
 DIALOG_MODES = {"off": "Off", "dialog_1": "Low", "dialog_2": "Medium", "dialog_3": "High"}
 NIGHT_MODES = {"off": "Off", "nightMode_1": "On"}

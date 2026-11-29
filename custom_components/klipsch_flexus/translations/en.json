@@ -15,5 +15,16 @@
     "abort": {
       "already_configured": "This soundbar is already set up."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Connected add-on speakers",
+        "description": "The soundbar reports level settings for every possible add-on speaker, even when none is connected. Select the add-on speakers you actually have; sliders for the others are removed. Levels of the soundbar's own drivers are always shown.",
+        "data": {
+          "speakers": "Speakers"
+        }
+      }
+    }
   }
 }
