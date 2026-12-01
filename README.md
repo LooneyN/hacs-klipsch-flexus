@@ -1,5 +1,10 @@
 # Klipsch Flexus (Home Assistant)
 
+> [!IMPORTANT]
+> **This integration is no longer maintained. Please use [ilia-ae/klipsch_flexus](https://github.com/ilia-ae/klipsch_flexus) instead.**
+>
+> Klipsch firmware **1.1.3 and newer** requires POST requests and signed (HMAC) write commands. This integration only supports the old, unsigned API, so on current firmware it can read but not control the soundbar. ilia-ae's integration supports both old and new firmware, is available in the default HACS/Marketplace list and offers many more controls.
+
 > [!NOTE]
 > **Disclaimer:** This integration was created 100% with Claude (Anthropic's AI assistant), including the API exploration and all code. It is an unofficial community project, not affiliated with or endorsed by Klipsch. Use at your own risk.
 
